@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-lie-detector"
+version = "0.1.0"
+description = "Symmetries of differential equations, learned from samples of their solutions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ramon Ros" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "sympy>=1.12"]
+
+[project.optional-dependencies]
+examples = ["matplotlib>=3.7"]
+test = ["pytest>=7", "scipy>=1.15"]
+
+[project.urls]
+Repository = "https://github.com/rros22/the-lie-detector"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

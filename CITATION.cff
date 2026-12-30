@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it."
+type: software
+title: "The Lie detector"
+abstract: "Symmetries of differential equations, learned from samples of their solutions."
+authors:
+  - family-names: Ros
+    given-names: Ramon
+version: 0.1.0
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/rros22/the-lie-detector"
