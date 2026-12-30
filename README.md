@@ -130,7 +130,7 @@ layout of the data varies more. Estimate the derivatives with
 
     python reproduce/run.py figures      # Figures 2.10 to 2.28 and D.1, from the saved results
     python reproduce/run.py tables       # the tables
-    python reproduce/run.py compute      # repeats all the computations (about 25 minutes, and longer with LAMMPS)
+    python reproduce/run.py compute      # repeats all the computations (about 45 minutes, or 25 without LAMMPS)
 
 One of the examples is an atom that moves inside a tube of fixed atoms, simulated with LAMMPS. The
 force is a sum over hundreds of atoms, and its symmetries are only approximate. The input is

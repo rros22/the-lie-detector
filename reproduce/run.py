@@ -1,7 +1,7 @@
 """Reproduce the figures and results of Chapter 2 of the thesis.
 
     python reproduce/run.py figures            # draws all the figures from the saved results
-    python reproduce/run.py compute            # repeats all the computations (about 25 minutes, and longer with LAMMPS)
+    python reproduce/run.py compute            # repeats all the computations (about 45 minutes, or 25 without LAMMPS)
     python reproduce/run.py compute odes     # only some of them
     python reproduce/run.py compare            # compares what you computed with the saved results
     python reproduce/run.py tables             # prints the tables

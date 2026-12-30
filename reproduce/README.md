@@ -16,7 +16,7 @@ it is installed, and otherwise the fonts of matplotlib.
 | `odes` | 8 minutes |
 | `oscillator` | 6 minutes |
 | `pdes` | 8 minutes |
-| `tube` | The longest one, needs LAMMPS |
+| `tube` | 21 minutes, needs LAMMPS |
 
 The largest samples need up to 2 GB for each process. If one is "terminated abruptly", the memory
 was full: repeat that computation with fewer processes, `REPRODUCE_WORKERS=2 python reproduce/run.py
