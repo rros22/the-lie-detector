@@ -193,7 +193,7 @@ def print_table(record):
           rf"& \multicolumn{{{r}}}{{c}}{{Recovered generators}} \\")
     heads = [rf"\theta_{{{k + 1}}}" for k in range(r)] + list(study.KNOWN)
     print(" & " + "".join(f" & ${h}$" for h in heads) + r" \\")
-    symbols = {"t": r"\tau", "x": r"\xi", "y": r"\eta", "z": r"\chi"}
+    symbols = {"t": r"\tau", "x": r"\eta^x", "y": r"\eta^y", "z": r"\eta^z"}
     previous = None
     for row, label in enumerate(study.FIELDS.labels):
         function, variable = label.split(" d/d")

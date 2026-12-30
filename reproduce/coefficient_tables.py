@@ -87,7 +87,9 @@ def print_table(name, recovered_only=False, smallest=0.0):
               rf"& \multicolumn{{{r}}}{{c}}{{Recovered generators}} \\")
     heads = [rf"\theta_{{{k + 1}}}" for k in range(raw)] + names
     print(" & " + "".join(f" & ${h}$" for h in heads) + r" \\")
-    for v, symbol in zip("txyu", (r"\tau", r"\xi", r"\eta", r"\eta")):
+    # tau and xi go with the independent variables, and eta with the dependent ones.
+    symbols = {"t": r"\tau", "x": r"\eta^x" if name == "oscillator" else r"\xi", "y": r"\eta^y", "u": r"\eta"}
+    for v, symbol in symbols.items():
         rows = [row for row, label in enumerate(labels) if label[1] == v
                 and np.abs(recovered[row]).max() >= smallest]
         if rows:
