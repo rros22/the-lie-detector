@@ -138,7 +138,7 @@ def draw_spectrum(ax, records):
 
 
 def draw_breaking(ax, records, smooth):
-    """Median and range of the fifth singular value against the spacing of the wall."""
+    """Fifth and sixth singular values against the spacing of the wall."""
     for method in METHODS:
         chosen = select(records, normals=method)
         x, y = [study.spacing(r["m"]) for r in chosen], [fifth(r) for r in chosen]
@@ -146,16 +146,23 @@ def draw_breaking(ax, records, smooth):
                 label=LABELS[method])
         ax.fill_between(x, np.min(y, axis=1), np.max(y, axis=1), color=COLOURS[method],
                         alpha=0.15, linewidth=0)
+    # the first field that is not a symmetry. Both methods agree on it to within 3%
+    chosen = select(records, normals="gmls")
+    sixth = [np.median(r["sigma"], axis=0)[study.N_SYMMETRIES] for r in chosen]
+    ax.plot([study.spacing(r["m"]) for r in chosen], sixth, color="0.5", linewidth=1.6)
+    ax.text(1.03, 0.86 * min(sixth), r"$\sigma_6$, not a symmetry", color="0.35", ha="right",
+            va="top", fontsize=16)
     limit = np.median(fifth(select(smooth, normals="gmls")[0]))
     ax.axhline(limit, color=COLOURS["gmls"], linestyle=(0, (4, 3)), linewidth=1.6)
     ax.text(1.03, 0.86 * limit, "GMLS, smooth tube", ha="right", va="top", fontsize=16)
     ax.set_yscale("log")
+    ax.set_ylim(top=0.2)
     ax.set_xlim(0.46, 1.04)
     ax.set_box_aspect(1)
     ax.grid(axis="y")
     ax.set_title("Breaking of the symmetries")
     ax.set_xlabel("Spacing of the wall atoms")
-    ax.set_ylabel(r"$\sigma_5$")
+    ax.set_ylabel(r"$\sigma_5$ and $\sigma_6$")
 
 
 # ----------------------------------------------------------------------------
