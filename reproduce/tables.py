@@ -2,7 +2,7 @@
 
     python reproduce/tables.py
 
-Tables 2.1 and 2.4 come from the saved results. The coefficients of the others are learned
+Tables 2.1, 2.4 and 2.5 come from the saved results. The coefficients of the others are learned
 again, from the same samples as the figures. coefficient_tables.py prints most of them in LaTeX.
 """
 
@@ -14,11 +14,12 @@ import numpy as np
 import settings
 import coefficient_tables
 import ode_symmetry_study as ode
+import tube_symmetry_study as tube_study
 from lie_detector.null_space import null_space
 from lie_detector.symmetries import SymmetryProblem
 
 TITLES = {"oscillator": "Table 2.3. Stuart-Landau oscillator",
-          "heat_1": "Table 2.5. Heat equation, family of solutions, degree 1",
+          "heat_1": "Table 2.6. Heat equation, family of solutions, degree 1",
           "heat_single": "Table D.1. Heat equation, one solution",
           "burgers_single": "Table D.1. Burgers' equation, one solution",
           "heat_3": "Table D.2. Heat equation, family of solutions, degree 3",
@@ -56,8 +57,19 @@ def scalar_odes():
         print(f"{label:16}" + "".join(f"{c:12.1e}" for c in row))
 
 
+def tube():
+    """The first sample, for the main wall and GMLS normals."""
+    print("\nTable 2.4. Atom in a tube: recovered generators")
+    record = next(r for r in json.loads((settings.RESULTS / "tube_symmetries.json").read_text())["walls"]
+                  if r["m"] == tube_study.MAIN_WALL and r["normals"] == "gmls")
+    print(f"{'':16}" + "".join(f"{name:>9}" for name in tube_study.KNOWN))
+    for label, row in zip(tube_study.FIELDS.labels, record["recovered"]):
+        if np.abs(row).max() > 0.01:
+            print(f"{label:16}" + "".join(f"{c:9.3f}" for c in row))
+
+
 def family():
-    print("\nTable 2.4. Error of the symmetries of the PDEs, in degrees (median)")
+    print("\nTable 2.5. Error of the symmetries of the PDEs, in degrees (median)")
     results = json.loads((settings.RESULTS / "pde_symmetries.json").read_text())["family"]
     for equation, records in results.items():
         for degree in (1, 2, 3):
@@ -82,5 +94,6 @@ def coefficients():
 if __name__ == "__main__":
     normals()
     scalar_odes()
+    tube()
     family()
     coefficients()

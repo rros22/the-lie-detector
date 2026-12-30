@@ -1,0 +1,19 @@
+# Atoms moving inside a tube of fixed Lennard-Jones atoms. The mobile atoms (type 1) do not
+# interact with each other, so that each run gives many independent trajectories.
+# Called from tube_symmetry_study.py, which writes the initial positions and velocities:
+#   lmp_serial -in tube.in -var folder F -var epsilon E -var cutoff C -var step H -var steps N -var every K
+
+units         lj
+atom_style    atomic
+boundary      p p p
+read_data     ${folder}/data
+group         mobile type 1
+pair_style    lj/smooth/linear ${cutoff}      # energy and force go to zero at the cutoff
+pair_coeff    * * ${epsilon} 1
+neigh_modify  exclude type 1 1 exclude type 2 2 every 1 delay 0 check yes &
+              one 20000 page 400000
+timestep      ${step}
+fix           1 mobile nve
+dump          1 mobile custom ${every} ${folder}/dump id xu yu zu fx fy fz vx vy vz
+dump_modify   1 sort id format float %.16g
+run           ${steps}

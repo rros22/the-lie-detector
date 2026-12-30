@@ -128,9 +128,13 @@ layout of the data varies more. Estimate the derivatives with
 
 ## Reproduce the thesis
 
-    python reproduce/run.py figures      # Figures 2.10 to 2.26 and D.1, from the saved results
+    python reproduce/run.py figures      # Figures 2.10 to 2.28 and D.1, from the saved results
     python reproduce/run.py tables       # the tables
-    python reproduce/run.py compute      # repeats all the computations (about 25 minutes)
+    python reproduce/run.py compute      # repeats all the computations (about 25 minutes, and longer with LAMMPS)
+
+One of the examples is an atom that moves inside a tube of fixed atoms, simulated with LAMMPS. The
+force is a sum over hundreds of atoms, and its symmetries are only approximate. The input is
+`reproduce/tube.in`. LAMMPS is only needed to repeat the simulations, not for the figures.
 
 [reproduce/README.md](reproduce/README.md) says which script makes each figure and table.
 

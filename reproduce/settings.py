@@ -14,6 +14,9 @@ LATEX = bool(shutil.which("latex")) and os.environ.get("REPRODUCE_LATEX") != "0"
 PERCENT = r"\%" if LATEX else "%"
 FONT = "Computer Modern Roman" if LATEX else "DejaVu Serif"
 
+# Only for the simulations of the atom in a tube.
+LAMMPS = os.environ.get("LAMMPS") or shutil.which("lmp_serial") or shutil.which("lmp")
+
 
 def workers(default):
     """Number of processes. With little memory, set REPRODUCE_WORKERS to a smaller one."""

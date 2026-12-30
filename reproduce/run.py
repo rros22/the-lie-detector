@@ -1,7 +1,7 @@
 """Reproduce the figures and results of Chapter 2 of the thesis.
 
     python reproduce/run.py figures            # draws all the figures from the saved results
-    python reproduce/run.py compute            # repeats all the computations (about 25 minutes)
+    python reproduce/run.py compute            # repeats all the computations (about 25 minutes, and longer with LAMMPS)
     python reproduce/run.py compute odes     # only some of them
     python reproduce/run.py compare            # compares what you computed with the saved results
     python reproduce/run.py tables             # prints the tables
@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-from settings import FIGURES, HERE
+from settings import FIGURES, HERE, LAMMPS
 
 RECOMPUTED = HERE / "recomputed"
 # Name: script and its arguments, and the file with its results.
@@ -28,9 +28,11 @@ COMPUTATIONS = {
     "odes": (["ode_symmetry_study.py", "compute"], "ode_symmetries.json"),
     "oscillator": (["oscillator_symmetry_study.py", "compute"], "oscillator_symmetries.json"),
     "pdes": (["pde_symmetry_study.py", "compute"], "pde_symmetries.json"),
+    "tube": (["tube_symmetry_study.py", "compute"], "tube_symmetries.json"),
 }
 PLOTS = [["normal_field_study.py", "plot"], ["ode_symmetry_study.py", "plot"],
-         ["oscillator_symmetry_study.py", "plot"], ["pde_symmetry_study.py", "plot"]]
+         ["oscillator_symmetry_study.py", "plot"], ["tube_symmetry_study.py", "plot"],
+         ["pde_symmetry_study.py", "plot"]]
 
 
 def run(*arguments, **variables):
@@ -48,7 +50,11 @@ def figures():
 
 def compute(names):
     RECOMPUTED.mkdir(exist_ok=True)
-    for name in names or COMPUTATIONS:
+    if not names:
+        names = [name for name in COMPUTATIONS if name != "tube" or LAMMPS]
+        if not LAMMPS:
+            print("LAMMPS was not found: the atom in a tube is left out (see the README)")
+    for name in names:
         print("computing", name, flush=True)
         run(*COMPUTATIONS[name][0], REPRODUCE_RESULTS=str(RECOMPUTED))
     compare()
